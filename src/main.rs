@@ -353,7 +353,7 @@ mod tests {
     /// Production source only (this test module would match its own search strings)
     fn src() -> String {
         let main = include_str!("main.rs");
-        main[..main.rfind("#[cfg(test)]").unwrap()].to_string() + include_str!("win.rs")
+        (main[..main.rfind("#[cfg(test)]").unwrap()].to_string() + include_str!("win.rs")).replace("\r\n", "\n")
     }
 
     fn tmp() -> PathBuf {
@@ -488,7 +488,7 @@ mod tests {
 
     #[test]
     fn t34_service_tray_and_uninstall_admin_only() {
-        let a = include_str!("app.rs");
+        let a = include_str!("app.rs").replace("\r\n", "\n"); // CRLF checkouts
         assert!(a.contains("SERVICE_AUTO_START") && a.contains("SC_ACTION_RESTART") && a.contains(r"winsta0\default"));
         assert!(a.contains("pub fn uninstall() {\n    if !elevated() {"), "uninstall must require admin");
         assert!(!a.contains("AppendMenu") && !a.contains("\"Exit") && !a.contains("\"Pause"), "tray has no exit or pause");
