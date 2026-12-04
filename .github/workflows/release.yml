@@ -1,0 +1,22 @@
+name: release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test and build
+        shell: pwsh
+        run: ./Build-Geofence.ps1
+      - name: Publish release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $files = "target/release/self-geofence-setup.exe", "target/release/self-geofence.exe"
+          $files | ForEach-Object { "$((Get-FileHash $_ -Algorithm SHA256).Hash.ToLower())  $(Split-Path $_ -Leaf)" } | Set-Content SHA256SUMS.txt
+          gh release create $env:GITHUB_REF_NAME @files SHA256SUMS.txt --title "Self Geofence $env:GITHUB_REF_NAME" --generate-notes

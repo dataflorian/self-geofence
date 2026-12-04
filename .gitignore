@@ -1,0 +1,3 @@
+target/
+# the real networks: local only, never committed or published
+geofence.config.json

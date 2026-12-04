@@ -1,0 +1,15 @@
+{
+    "schema_version": 1,
+    "geofence": {
+        "enabled": true,
+        "target_ssids": ["YourHomeWifi", "YourHomeWifi-5G"],
+        "supporting_ssids": ["NeighbourWifiA", "NeighbourWifiB", "NeighbourWifiC"],
+        "home_bssids": ["02:00:00:00:00:01", "02:00:00:00:00:02"],
+        "schedule": {
+            "time_zone": "W. Europe Standard Time",
+            "weekday_start": "14:00",
+            "weekend_start": "12:00",
+            "end": "05:00"
+        }
+    }
+}
