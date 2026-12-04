@@ -1,6 +1,6 @@
 [package]
 name = "self-geofence"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 description = "Self Geofence: during the lockout hours, while a home Wi-Fi network is in range, every standard-user session is sent to the lock screen (SYSTEM)"
 license = "MIT"

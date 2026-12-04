@@ -20,6 +20,6 @@ Self Geofence as one Rust exe: in the lockout hours, home Wi-Fi in range = every
 ## Rules
 - `geofence.config.json` holds the real networks: git-ignored, never in tests, docs or anything published. Tests use fictional names.
 - Never add hints on how to bypass the lock. Removal exists only as the admin-only Settings > Apps entry (public product); the tray has no exit/pause.
-- Public repo (github.com/dataflorian/self-geofence): nothing personal in code, docs, tests or commits; commits use the GitHub noreply address (repo-local git config).
+- Public repo (github.com/dataflorian/self-geofence): nothing personal in code, docs or tests ; commits use the GitHub noreply address (repo-local git config: the account blocks pushes exposing the private e-mail).
 - Keep `com()` (process-wide MTA): per-thread COM init/uninit crashes the cached WinRT Radio factory.
 - One commit per item; push only when asked. Update README with user-visible changes. Release = bump version (Cargo.toml + assets/app.rc), push tag `vX.Y.Z`.
